@@ -17,12 +17,6 @@ const BACKGROUND = [
   { name: 'Gymmy', href: '/projects/gymmy', logo: '/assets/logos/gymmy.png', line: 'Founder, built everything. Gym and studio software, live.' },
 ];
 
-const SHIPPED = [
-  { name: 'Paygram', href: '/projects/paygram' },
-  { name: 'Struvo', href: '/projects/struvo' },
-  { name: 'Mypump', href: '/projects/mypump' },
-];
-
 function field({ id, label, type = 'text', required = true, autocomplete, placeholder, textarea = false, rows = 3, max = 200, full = false }) {
   const req = required ? ' required' : '';
   const ac = autocomplete ? ` autocomplete="${autocomplete}"` : '';
@@ -63,8 +57,6 @@ function tpbPage({ head, atmosphere, ASSET_V }) {
                   <span class="bg-item__text"><span class="bg-item__name">${b.name}</span><span class="bg-item__line">${b.line}</span></span>
                 </a>
               </li>`).join('');
-
-  const shipped = SHIPPED.map((s) => `<a href="${s.href}">${s.name}</a>`).join(', ');
 
   return `${base}
 <body class="tpb">
@@ -131,7 +123,6 @@ function tpbPage({ head, atmosphere, ASSET_V }) {
           </div>
           <ul class="bg-list">${background}
           </ul>
-          <p class="me__more">Also shipped ${shipped}.</p>
           <p class="me__more">Before that: blockchain developer at Ledger, head of integration at Ctrl Wallet, and a professional League of Legends player. I've helped scale startups from 1 to 900+ people.</p>
           <p class="me__more"><a href="/">See everything on zdeadex.com</a></p>
         </div>
