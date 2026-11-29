@@ -39,9 +39,9 @@ function field({ id, label, type = 'text', required = true, autocomplete, placeh
 
 function tpbPage({ head, atmosphere, ASSET_V }) {
   const extraHead = `
-  <link rel="canonical" href="${SITE}/twopersonbusiness" />
+  <link rel="canonical" href="${SITE}/twopersonbusiness/" />
   <meta property="og:type" content="website" />
-  <meta property="og:url" content="${SITE}/twopersonbusiness" />
+  <meta property="og:url" content="${SITE}/twopersonbusiness/" />
   <meta property="og:title" content="${TITLE}" />
   <meta property="og:description" content="${DESCRIPTION}" />
   <meta property="og:image" content="${SITE}/me.jpg" />
