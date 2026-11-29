@@ -19,7 +19,7 @@
   var status = form.querySelector(".apply__status");
   var button = form.querySelector("button[type=submit]");
   var done = document.querySelector(".apply__done");
-  var CAL = "https://cal.boardy.ai/zdeadex";
+  var CAL = "https://calendar.app.google/eemjkbJ16PxCYG9R7";
 
   function setStatus(html, isError) {
     status.innerHTML = html;

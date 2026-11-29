@@ -4,18 +4,12 @@
  * The form posts to /api/apply (functions/api/apply.js).
  */
 
-const CAL_URL = 'https://cal.boardy.ai/zdeadex';
+const CAL_URL = 'https://calendar.app.google/eemjkbJ16PxCYG9R7';
+const CAL_EMBED = 'https://calendar.google.com/calendar/appointments/schedules/AcZssZ1KukS1drsO12-iZfwKO1b2j9cqxIunkokQpZwJOes9oo1qdjdEcXCKjzCwmwiaRSQshdXhgYVX?gv=true';
 const SITE = 'https://zdeadex.com';
 
 const TITLE = 'Two person business: Adrien Faguet';
 const DESCRIPTION = 'Looking for sales angry enough to disrupt their market with me. I build the product, you sell it. 50/50.';
-
-const BACKGROUND = [
-  { name: 'Philidor', href: '/experience/philidor', logo: '/assets/logos/philidor.png', line: 'Founder. Institutional DeFi risk layer, building now.' },
-  { name: 'StakeLab', href: '/experience/stakelab', logo: '/assets/logos/stakelab.png', line: 'Founder. Staking infrastructure managing $400M in assets.' },
-  { name: 'Junction', href: '/experience/junction', logo: '/assets/logos/junction.png', line: 'Founder. Trading infrastructure across all blockchains and tokens.' },
-  { name: 'Gymmy', href: '/projects/gymmy', logo: '/assets/logos/gymmy.png', line: 'Founder, built everything. Gym and studio software, live.' },
-];
 
 function field({ id, label, type = 'text', required = true, autocomplete, placeholder, textarea = false, rows = 3, max = 200, full = false }) {
   const req = required ? ' required' : '';
@@ -49,14 +43,6 @@ function tpbPage({ head, atmosphere, ASSET_V }) {
 </head>`;
 
   const base = head(TITLE, DESCRIPTION, '/', false).replace(/\n<\/head>$/, extraHead);
-
-  const background = BACKGROUND.map((b) => `
-              <li>
-                <a class="bg-item" href="${b.href}">
-                  <span class="bg-item__logo"><img src="${b.logo}?v=${ASSET_V}" alt="" loading="lazy" /></span>
-                  <span class="bg-item__text"><span class="bg-item__name">${b.name}</span><span class="bg-item__line">${b.line}</span></span>
-                </a>
-              </li>`).join('');
 
   return `${base}
 <body class="tpb">
@@ -111,27 +97,16 @@ function tpbPage({ head, atmosphere, ASSET_V }) {
         </section>
       </div>
 
-      <aside class="tpb__side" aria-label="About Adrien">
-        <div class="me reveal">
-          <div class="me__top">
-            <div class="me__photo"><img src="/me.jpg?v=${ASSET_V}" alt="Adrien Faguet" width="96" height="96" /></div>
-            <div>
-              <p class="me__name">Adrien Faguet</p>
-              <p class="me__handle">Zdeadex</p>
-              <p class="me__tag">Multi-founder. I build the product end to end.</p>
-            </div>
-          </div>
-          <ul class="bg-list">${background}
-          </ul>
-          <p class="me__more">Before that: blockchain developer at Ledger, head of integration at Ctrl Wallet, and a professional League of Legends player. I've helped scale startups from 1 to 900+ people.</p>
-          <p class="me__more"><a href="/">See everything on zdeadex.com</a></p>
-        </div>
-
+      <aside class="tpb__side" aria-label="Book a call">
         <div class="cal reveal" id="book">
-          <p class="cal__title">Book a call</p>
+          <div class="cal__head">
+            <p class="cal__title">Book a call</p>
+            <a class="cal__open" href="${CAL_URL}" target="_blank" rel="noopener">Open in a new tab<span class="tpb-btn__arrow" aria-hidden="true">\u2197</span></a>
+          </div>
           <p class="cal__text">Rather talk first? Pick a time on my calendar.</p>
-          <a class="tpb-btn tpb-btn--solid cal__btn" href="${CAL_URL}" target="_blank" rel="noopener">Open my calendar<span class="tpb-btn__arrow" aria-hidden="true">\u2197</span></a>
-          <p class="cal__note">Opens Boardy in a new tab.</p>
+          <div class="cal__frame">
+            <iframe src="${CAL_EMBED}" title="Book a call with Adrien" loading="lazy"></iframe>
+          </div>
         </div>
       </aside>
     </div>
