@@ -14,7 +14,7 @@ const ROOT = path.join(__dirname, '..');
 const projects = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'projects.json'), 'utf8'));
 
 const FONTS = 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Instrument+Serif&display=swap';
-const ASSET_V = '18';
+const ASSET_V = '19';
 
 function escapeHtml(s) {
   return String(s)
@@ -494,3 +494,6 @@ for (const item of projects) {
 }
 write(path.join(ROOT, 'projects', 'winnie.html'), redirectPage('../index.html'));
 write(path.join(ROOT, 'projects', 'winnieswap.html'), redirectPage('../index.html'));
+
+const { tpbPage } = require('./tpb-page');
+write(path.join(ROOT, 'twopersonbusiness', 'index.html'), tpbPage({ head, atmosphere, ASSET_V }));
